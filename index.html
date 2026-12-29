@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BriefReady — From Vague Request to Clear Brief</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    /** @type {import('tailwindcss').Config} */
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'electric-purple': '#6D28D9',
+            'on-electric-purple': '#FFFFFF',
+            'deep-navy': '#0B1326',
+            'on-deep-navy': '#EEF0FF',
+            'navy-surface': '#131B2E',
+            'on-navy-surface': '#DAE2FD',
+            'navy-elevated': '#1E293B',
+            'on-navy-elevated': '#F8FAFC',
+            'navy-border': '#28354E',
+            'success': '#047857',
+            'on-success': '#FFFFFF',
+            'success-container': '#D1FAE5',
+            'on-success-container': '#065F46',
+            'warning': '#B45309',
+            'on-warning': '#FFFFFF',
+            'warning-container': '#FEF3C7',
+            'on-warning-container': '#92400E',
+            'light-primary': '#5300B7',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#6D28D9',
+            'light-on-primary-container': '#FFFFFF',
+            'light-secondary': '#6A509D',
+            'light-on-secondary': '#FFFFFF',
+            'light-secondary-container': '#EBDDFF',
+            'light-on-secondary-container': '#3A206B',
+            'light-tertiary': '#6B3000',
+            'light-on-tertiary': '#FFFFFF',
+            'light-tertiary-container': '#FFDBC8',
+            'light-on-tertiary-container': '#522300',
+            'light-error': '#BA1A1A',
+            'light-on-error': '#FFFFFF',
+            'light-error-container': '#FFDAD6',
+            'light-on-error-container': '#93000A',
+            'light-background': '#FFFFFF',
+            'light-on-background': '#131B2E',
+            'light-surface': '#FAF8FF',
+            'light-surface-dim': '#D2D9F4',
+            'light-surface-bright': '#FFFFFF',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-surface-container-low': '#F2F3FF',
+            'light-surface-container': '#EAEDFF',
+            'light-surface-container-high': '#E2E7FF',
+            'light-surface-container-highest': '#DAE2FD',
+            'light-on-surface': '#131B2E',
+            'light-surface-variant': '#E9DFF4',
+            'light-on-surface-variant': '#4A4455',
+            'light-outline': '#7B7486',
+            'light-outline-variant': '#CCC3D7',
+            'light-inverse-surface': '#131B2E',
+            'light-inverse-on-surface': '#EEF0FF',
+            'light-inverse-primary': '#D3BBFF',
+            'light-shadow': '#0B1326',
+            'light-scrim': '#000000',
+            'dark-primary': '#D3BBFF',
+            'dark-on-primary': '#3F008D',
+            'dark-primary-container': '#6D28D9',
+            'dark-on-primary-container': '#FFFFFF',
+            'dark-secondary': '#D3BBFF',
+            'dark-on-secondary': '#3A206B',
+            'dark-secondary-container': '#543A86',
+            'dark-on-secondary-container': '#EBDDFF',
+            'dark-tertiary': '#FFB68B',
+            'dark-on-tertiary': '#522300',
+            'dark-tertiary-container': '#8F4200',
+            'dark-on-tertiary-container': '#FFC19E',
+            'dark-error': '#FFB4AB',
+            'dark-on-error': '#690005',
+            'dark-error-container': '#93000A',
+            'dark-on-error-container': '#FFDAD6',
+            'dark-background': '#0B1326',
+            'dark-on-background': '#DAE2FD',
+            'dark-surface': '#0B1326',
+            'dark-surface-dim': '#060E20',
+            'dark-surface-bright': '#31394D',
+            'dark-surface-container-lowest': '#060E20',
+            'dark-surface-container-low': '#131B2E',
+            'dark-surface-container': '#171F33',
+            'dark-surface-container-high': '#222A3D',
+            'dark-surface-container-highest': '#2D3449',
+            'dark-on-surface': '#DAE2FD',
+            'dark-surface-variant': '#4A4455',
+            'dark-on-surface-variant': '#CCC3D7',
+            'dark-outline': '#958DA1',
+            'dark-outline-variant': '#4A4455',
+            'dark-inverse-surface': '#DAE2FD',
+            'dark-inverse-on-surface': '#283044',
+            'dark-inverse-primary': '#7331DF',
+            'dark-shadow': '#000000',
+            'dark-scrim': '#000000',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '24px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section-sm': '48px',
+            'section': '72px',
+            'section-lg': '96px',
+            'page-margin': '24px',
+          },
+          fontFamily: {
+            'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'body': ['"Instrument Sans"', 'sans-serif'],
+            'label': ['"Instrument Sans"', 'sans-serif'],
+            'mono': ['"Red Hat Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-1.2px', fontWeight: '800' }],
+            'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '800' }],
+            'display-md': ['40px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '700' }],
+            'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+            'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '700' }],
+            'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+            'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+            'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+            'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+            'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+            'surface-enter': '240ms',
+            'surface-exit': '150ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+            'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+          },
+        },
+      },
+    };
+  </script>
+  <!-- External UI/UX Design System & Stylesheet -->
+  <link rel="stylesheet" href="ui-ux.css">
+</head>
+<body class="bg-light-surface-bright text-light-on-surface font-body antialiased selection:bg-electric-purple selection:text-on-electric-purple">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- STICKY HEADER -->
+    <header class="sticky top-0 z-40 bg-deep-navy/95 backdrop-blur-md border-b border-navy-border">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <!-- Brand Logo -->
+        <a href="#" class="inline-flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary rounded-sm group">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-[9px] shadow-md group-hover:scale-105 transition-transform duration-state-change overflow-hidden shrink-0">
+            <svg width="36" height="36" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <!-- Deep Blue to Electric Violet Rounded Squircle Base -->
+                <linearGradient id="br-bg-grad-header" x1="12" y1="108" x2="108" y2="12" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#0E1E4A"/>
+                  <stop offset="45%" stop-color="#1D4ED8"/>
+                  <stop offset="82%" stop-color="#4F46E5"/>
+                  <stop offset="100%" stop-color="#7C3AED"/>
+                </linearGradient>
+                <!-- Inner Ambient Glow -->
+                <radialGradient id="br-inner-glow-header" cx="35%" cy="25%" r="75%">
+                  <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.45"/>
+                  <stop offset="100%" stop-color="#1E3A8A" stop-opacity="0"/>
+                </radialGradient>
+                <!-- Glowing Cyan/Violet Rim Stroke -->
+                <linearGradient id="br-rim-grad-header" x1="10" y1="10" x2="110" y2="110" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#A5F3FC" stop-opacity="0.95"/>
+                  <stop offset="35%" stop-color="#60A5FA" stop-opacity="0.6"/>
+                  <stop offset="70%" stop-color="#C4B5FD" stop-opacity="0.85"/>
+                  <stop offset="100%" stop-color="#67E8F9" stop-opacity="0.9"/>
+                </linearGradient>
+                <!-- Frosted Glass Monogram Fill -->
+                <linearGradient id="br-glass-fill-header" x1="28" y1="30" x2="92" y2="90" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+                  <stop offset="50%" stop-color="#E0F2FE" stop-opacity="0.82"/>
+                  <stop offset="100%" stop-color="#BAE6FD" stop-opacity="0.72"/>
+                </linearGradient>
+                <!-- Glass Bevel Highlight Stroke -->
+                <linearGradient id="br-glass-edge-header" x1="28" y1="30" x2="92" y2="90" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+                  <stop offset="100%" stop-color="#93C5FD" stop-opacity="0.55"/>
+                </linearGradient>
+                <!-- Drop Shadow for Frosted Letters -->
+                <filter id="br-letter-shadow-header" x="18" y="24" width="86" height="76" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                  <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#07112E" flood-opacity="0.55"/>
+                </filter>
+              </defs>
+
+              <!-- Outer Rounded Square Container -->
+              <rect x="2" y="2" width="116" height="116" rx="26" fill="url(#br-bg-grad-header)"/>
+              <rect x="2" y="2" width="116" height="116" rx="26" fill="url(#br-inner-glow-header)"/>
+              <!-- Outer Bevel Edge -->
+              <rect x="2.75" y="2.75" width="114.5" height="114.5" rx="25.25" stroke="#93C5FD" stroke-opacity="0.35" stroke-width="1.5"/>
+              <!-- Inner Neon Glass Rim -->
+              <rect x="8.5" y="8.5" width="103" height="103" rx="21" stroke="url(#br-rim-grad-header)" stroke-width="2.2"/>
+              <!-- Specular Rim Glint Top-Left & Bottom-Right -->
+              <ellipse cx="42" cy="8.5" rx="14" ry="1.6" fill="#E0F2FE" fill-opacity="0.9"/>
+              <ellipse cx="80" cy="111.5" rx="14" ry="1.6" fill="#A5F3FC" fill-opacity="0.85"/>
+
+              <!-- Frosted Glass "BR" Geometric Monogram -->
+              <g filter="url(#br-letter-shadow-header)">
+                <!-- Letter B -->
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M28 34H46.5C54.6 34 59.5 38.1 59.5 44.8C59.5 49.4 56.9 52.7 52.8 54.1C57.8 55.4 61 59.2 61 64.6C61 72.1 55.5 76.5 46.8 76.5H28V34ZM36.2 40.8V51.3H45.4C49.3 51.3 51.4 49.4 51.4 46C51.4 42.6 49.3 40.8 45.4 40.8H36.2ZM36.2 57.7V69.7H46.1C50.4 69.7 52.8 67.7 52.8 63.7C52.8 59.7 50.3 57.7 46.1 57.7H36.2Z" fill="url(#br-glass-fill-header)" stroke="url(#br-glass-edge-header)" stroke-width="1.2" stroke-linejoin="round"/>
+
+                <!-- Letter R (Stylized Split Stem + Floating Square Accent) -->
+                <!-- Top Bowl & Leg of R -->
+                <path d="M62.5 34H78.2C87.4 34 93 39.2 93 47.4C93 53.7 89.4 58.3 83.4 60.1L93.5 76.5H83.8L74.8 61.2H65.8L61.2 54.5H77.6C82.1 54.5 84.8 51.9 84.8 47.6C84.8 43.3 82.1 40.8 77.6 40.8H66.8L62.5 34Z" fill="url(#br-glass-fill-header)" stroke="url(#br-glass-edge-header)" stroke-width="1.2" stroke-linejoin="round"/>
+                <!-- Floating Square Dot inside R -->
+                <rect x="64" y="44.2" width="7.2" height="7.2" rx="1" fill="url(#br-glass-fill-header)" stroke="url(#br-glass-edge-header)" stroke-width="1.1"/>
+                <!-- Curved Lower Left Stem of R -->
+                <path d="M64 62.5H71.4V76.5H60.8C63.2 73.2 64 68.5 64 62.5Z" fill="url(#br-glass-fill-header)" stroke="url(#br-glass-edge-header)" stroke-width="1.2" stroke-linejoin="round"/>
+              </g>
+            </svg>
+          </span>
+          <span class="font-headline text-title-lg text-on-navy-elevated tracking-tight">BriefReady</span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#features" class="font-label text-label-lg text-on-navy-surface hover:text-on-navy-elevated transition-colors duration-state-change ease-state-change">Features</a>
+          <a href="#analyzer" class="font-label text-label-lg text-on-navy-surface hover:text-on-navy-elevated transition-colors duration-state-change ease-state-change inline-flex items-center gap-1.5">
+            <span>Live Analyzer</span>
+            <span class="px-1.5 py-0.5 rounded-full bg-electric-purple/25 text-dark-primary font-mono text-[10px] uppercase tracking-wider border border-electric-purple/40">Interactive</span>
+          </a>
+          <a href="#how-it-works" class="font-label text-label-lg text-on-navy-surface hover:text-on-navy-elevated transition-colors duration-state-change ease-state-change">How It Works</a>
+          <a href="#about" class="font-label text-label-lg text-on-navy-surface hover:text-on-navy-elevated transition-colors duration-state-change ease-state-change">Why BriefReady</a>
+        </nav>
+
+        <!-- Desktop Actions (Logged Out vs Logged In) -->
+        <div id="header-auth-logged-out" class="hidden md:flex items-center gap-gutter-sm">
+          <button data-open-auth="login" type="button" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-md text-on-deep-navy hover:bg-navy-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-lg">Login</span>
+          </button>
+          <button data-open-auth="signup" type="button" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded-md bg-electric-purple text-on-electric-purple shadow-md hover:bg-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-lg">Get Started Free</span>
+          </button>
+        </div>
+
+        <div id="header-auth-logged-in" hidden class="hidden md:flex items-center gap-gutter-sm">
+          <button id="open-saved-briefs-btn" type="button" class="inline-flex items-center gap-2 px-gutter-md py-gutter-sm rounded-md bg-navy-surface border border-navy-border text-on-navy-surface hover:bg-navy-elevated transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-base text-dark-primary">folder_open</span>
+            <span class="font-label text-label-md">Saved Briefs (<span id="saved-briefs-count">0</span>)</span>
+          </button>
+          <div class="inline-flex items-center gap-2 pl-2 pr-3 py-1 rounded-full bg-navy-elevated border border-navy-border">
+            <span id="user-avatar-initials" class="w-7 h-7 rounded-full bg-electric-purple text-on-electric-purple font-mono text-mono-sm flex items-center justify-center">JD</span>
+            <span id="user-display-name" class="font-label text-label-md text-on-navy-elevated">Workspace</span>
+            <button id="logout-btn" type="button" title="Sign out" class="ml-1 text-on-navy-surface hover:text-dark-error transition-colors">
+              <span class="material-symbols-outlined text-base">logout</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-md border border-navy-border bg-navy-surface text-on-navy-elevated hover:bg-navy-elevated transition-colors duration-state-change ease-state-change">
+          <span id="mobile-menu-icon" class="material-symbols-outlined">menu</span>
+        </button>
+      </div>
+
+      <!-- Mobile Menu Drawer -->
+      <div id="mobile-menu" hidden class="md:hidden border-t border-navy-border bg-navy-surface px-gutter-lg py-gutter-md">
+        <nav aria-label="Mobile" class="flex flex-col gap-gutter-sm">
+          <a href="#features" class="mobile-nav-link py-gutter-sm font-label text-label-lg text-on-navy-surface hover:text-on-navy-elevated">Features</a>
+          <a href="#analyzer" class="mobile-nav-link py-gutter-sm font-label text-label-lg text-on-navy-surface hover:text-on-navy-elevated">Live Brief Analyzer</a>
+          <a href="#how-it-works" class="mobile-nav-link py-gutter-sm font-label text-label-lg text-on-navy-surface hover:text-on-navy-elevated">How It Works</a>
+          <a href="#about" class="mobile-nav-link py-gutter-sm font-label text-label-lg text-on-navy-surface hover:text-on-navy-elevated">Why BriefReady</a>
+          <div id="mobile-auth-logged-out" class="pt-gutter-sm border-t border-navy-border flex flex-col gap-gutter-sm">
+            <button data-open-auth="login" type="button" class="w-full py-gutter-sm rounded-md border border-navy-border bg-deep-navy text-on-deep-navy font-label text-label-lg">Login</button>
+            <button data-open-auth="signup" type="button" class="w-full py-gutter-sm rounded-md bg-electric-purple text-on-electric-purple font-label text-label-lg">Get Started Free</button>
+          </div>
+          <div id="mobile-auth-logged-in" hidden class="pt-gutter-sm border-t border-navy-border flex flex-col gap-gutter-sm">
+            <button id="mobile-saved-briefs-btn" type="button" class="w-full py-gutter-sm rounded-md border border-navy-border bg-deep-navy text-on-deep-navy font-label text-label-lg">View Saved Briefs</button>
+            <button id="mobile-logout-btn" type="button" class="w-full py-gutter-sm rounded-md bg-dark-error-container text-dark-on-error-container font-label text-label-lg">Sign Out</button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- HERO SECTION -->
+      <section class="bg-deep-navy text-on-deep-navy border-b border-navy-border relative overflow-hidden">
+        <!-- Subtle ambient radial glow -->
+        <div class="pointer-events-none absolute -top-24 right-1/4 w-96 h-96 rounded-full bg-electric-purple/15 blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-gutter-lg py-section-sm lg:py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center relative">
+          <!-- Left Column: Copy & CTAs -->
+          <div class="lg:col-span-6 flex flex-col items-start gap-gutter-lg">
+            <p class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-navy-surface border border-navy-border text-dark-primary font-mono text-mono-sm">
+              <span class="inline-block w-2 h-2 rounded-full bg-electric-purple animate-dot"></span>
+              <span>From Vague Request to Clear Brief – Before Conflict Starts.</span>
+            </p>
+
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-navy-elevated text-balance">
+              Stop Guessing. Start Working With Clarity.
+            </h1>
+
+            <p class="font-body text-body-lg text-on-navy-surface max-w-prose text-pretty">
+              Turn confusing client messages into clear, professional project briefs in seconds. Avoid misunderstandings, protect your time, and work confidently.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <a href="#analyzer" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-electric-purple text-on-electric-purple shadow-lg hover:bg-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_awesome</span>
+                <span class="font-label text-label-lg">Analyze Your First Brief</span>
+              </a>
+
+              <a href="#how-it-works" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-navy-surface text-on-navy-surface border border-navy-border hover:bg-navy-elevated focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-lg">See How It Works</span>
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_downward</span>
+              </a>
+            </div>
+
+            <!-- Trust / Telemetry Strip -->
+            <div class="pt-gutter-sm flex flex-wrap items-center gap-gutter-lg text-on-navy-surface/80 font-body text-body-sm">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-base text-emerald-400">check_circle</span>
+                No credit card required
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-base text-emerald-400">check_circle</span>
+                Instant scope &amp; risk detection
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-base text-emerald-400">check_circle</span>
+                1-click Markdown export
+              </span>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Product Dashboard Preview -->
+          <div class="lg:col-span-6">
+            <div class="rounded-xl bg-navy-surface border border-navy-border shadow-2xl overflow-hidden">
+              <!-- Dashboard Window Chrome -->
+              <div class="px-gutter-lg py-gutter-md bg-navy-elevated border-b border-navy-border flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-dark-primary">analytics</span>
+                  <span class="font-mono text-mono-sm text-on-navy-elevated">BRIEF DIAGNOSTIC #BR-408</span>
+                </div>
+                <div class="inline-flex rounded-md bg-deep-navy p-gutter-xs border border-navy-border" role="tablist" aria-label="Dashboard view">
+                  <button id="tab-diagnostic" type="button" role="tab" aria-selected="true" class="px-gutter-sm py-gutter-xs rounded-sm bg-electric-purple text-on-electric-purple font-label text-label-sm transition-colors duration-state-change">
+                    Diagnostic Scan
+                  </button>
+                  <button id="tab-brief" type="button" role="tab" aria-selected="false" class="px-gutter-sm py-gutter-xs rounded-sm text-on-navy-surface hover:text-on-navy-elevated font-label text-label-sm transition-colors duration-state-change">
+                    Structured Brief
+                  </button>
+                </div>
+              </div>
+
+              <!-- Panel 1: Diagnostic Scan (Default Visible) -->
+              <div id="panel-diagnostic" class="p-gutter-lg flex flex-col gap-gutter-lg">
+                <!-- Top Telemetry Row: Clarity Score + Risk Level -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                  <div class="p-gutter-md rounded-lg bg-deep-navy border border-navy-border flex flex-col gap-gutter-sm">
+                    <div class="flex items-center justify-between gap-gutter-sm">
+                      <span class="font-label text-label-md text-on-navy-surface">Clarity Score</span>
+                      <span class="font-mono text-mono-md text-dark-error tabular-nums">32/100</span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-navy-elevated overflow-hidden" role="progressbar" aria-valuenow="32" aria-valuemin="0" aria-valuemax="100" aria-label="Clarity Score 32 out of 100">
+                      <div class="h-full w-1/3 rounded-full bg-dark-error"></div>
+                    </div>
+                    <p class="font-body text-body-sm text-on-navy-surface">Needs clarification before quoting</p>
+                  </div>
+
+                  <div class="p-gutter-md rounded-lg bg-deep-navy border border-navy-border flex flex-col justify-between gap-gutter-sm">
+                    <div class="flex items-center justify-between gap-gutter-sm">
+                      <span class="font-label text-label-md text-on-navy-surface">Risk Level</span>
+                      <span role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-dark-error-container text-dark-on-error-container">
+                        <span class="material-symbols-outlined text-label-md" aria-hidden="true">warning</span>
+                        <span class="font-mono text-mono-sm">HIGH</span>
+                      </span>
+                    </div>
+                    <p class="font-body text-body-sm text-on-navy-surface">High scope-creep &amp; timeline ambiguity</p>
+                  </div>
+                </div>
+
+                <!-- Detected Vague Words Highlighted in Red -->
+                <div class="p-gutter-md rounded-lg bg-deep-navy border border-navy-border flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="font-label text-label-md text-on-navy-elevated">Detected Vague Words</span>
+                    <span class="font-mono text-mono-sm text-dark-error">4 FLAGS</span>
+                  </div>
+                  <p class="font-body text-body-sm text-on-navy-surface leading-relaxed">
+                    "Hey! We need a
+                    <mark class="px-gutter-xs rounded-sm bg-dark-error-container text-dark-on-error-container font-medium">modern, clean website</mark>
+                    with
+                    <mark class="px-gutter-xs rounded-sm bg-dark-error-container text-dark-on-error-container font-medium">some AI features</mark>
+                    and a
+                    <mark class="px-gutter-xs rounded-sm bg-dark-error-container text-dark-on-error-container font-medium">fast turnaround</mark>.
+                    Let's keep the
+                    <mark class="px-gutter-xs rounded-sm bg-dark-error-container text-dark-on-error-container font-medium">budget flexible</mark>
+                    for now."
+                  </p>
+                </div>
+
+                <!-- Bottom Split: Missing Info + AI Smart Questions -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                  <div class="p-gutter-md rounded-lg bg-deep-navy border border-navy-border flex flex-col gap-gutter-sm">
+                    <span class="font-label text-label-md text-on-navy-elevated">Missing Project Info</span>
+                    <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-on-navy-surface">
+                      <li class="flex items-center gap-gutter-xs">
+                        <span class="material-symbols-outlined text-dark-error text-body-md" aria-hidden="true">cancel</span>
+                        <span>Exact page count &amp; deliverables</span>
+                      </li>
+                      <li class="flex items-center gap-gutter-xs">
+                        <span class="material-symbols-outlined text-dark-error text-body-md" aria-hidden="true">cancel</span>
+                        <span>Target launch date</span>
+                      </li>
+                      <li class="flex items-center gap-gutter-xs">
+                        <span class="material-symbols-outlined text-dark-error text-body-md" aria-hidden="true">cancel</span>
+                        <span>Approved budget range</span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div class="p-gutter-md rounded-lg bg-deep-navy border border-navy-border flex flex-col justify-between gap-gutter-sm">
+                    <div class="flex flex-col gap-gutter-xs">
+                      <div class="flex items-center justify-between gap-gutter-xs">
+                        <span class="font-label text-label-md text-on-navy-elevated">Smart Questions (AI)</span>
+                        <span class="material-symbols-outlined text-dark-primary text-body-md" aria-hidden="true">auto_awesome</span>
+                      </div>
+                      <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-on-navy-surface">
+                        <li>1. Which 3 AI workflows are must-haves for v1?</li>
+                        <li>2. Is your launch deadline fixed or flexible?</li>
+                      </ul>
+                    </div>
+                    <button id="copy-questions-btn" type="button" class="w-full py-gutter-xs px-gutter-sm rounded-sm bg-navy-elevated border border-navy-border hover:border-electric-purple text-on-navy-elevated font-label text-label-sm inline-flex items-center justify-center gap-gutter-xs transition-colors duration-state-change">
+                      <span id="copy-questions-icon" class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
+                      <span id="copy-questions-label">Copy Client Questions</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Panel 2: Structured Brief Preview (Hidden by Default) -->
+              <div id="panel-brief" hidden class="p-gutter-lg flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-headline text-title-lg text-on-navy-elevated">Structured Project Brief</span>
+                  <span role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container">
+                    <span class="font-mono text-mono-sm">CLARITY 94/100</span>
+                  </span>
+                </div>
+                <div class="p-gutter-md rounded-lg bg-deep-navy border border-navy-border flex flex-col gap-gutter-sm font-body text-body-sm text-on-navy-surface">
+                  <p><strong class="text-on-navy-elevated">Scope:</strong> 5-page marketing site + 1 interactive AI brief analyzer widget.</p>
+                  <p><strong class="text-on-navy-elevated">Timeline:</strong> 3 weeks (Kickoff Oct 6 → Delivery Oct 27), 2 revision rounds included.</p>
+                  <p><strong class="text-on-navy-elevated">Budget &amp; Terms:</strong> $4,500 fixed fee (50% deposit, 50% on final sign-off).</p>
+                  <p><strong class="text-on-navy-elevated">Out of Scope:</strong> Custom CRM integration and post-launch copywriting.</p>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm pt-1">
+                  <span class="font-mono text-mono-sm text-on-navy-surface/70">After client answered 3 smart questions</span>
+                  <a href="#analyzer" class="inline-flex items-center gap-1 font-label text-label-sm text-dark-primary hover:underline">
+                    <span>Try with your own brief</span>
+                    <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURES SECTION -->
+      <section id="features" class="bg-light-surface-bright py-section border-b border-light-outline-variant/60">
+        <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
+          <div class="max-w-2xl flex flex-col gap-gutter-sm">
+            <span class="font-mono text-mono-sm uppercase tracking-wider text-electric-purple">Diagnostic Engine</span>
+            <h2 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance">
+              Built to Catch Ambiguity Before You Sign
+            </h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+              Every incoming email, DM, or Slack message is scored, scanned for risk, and converted into actionable clarity.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+            <!-- Feature 1: Clarity Score -->
+            <article class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg bg-light-surface-bright border border-light-outline-variant shadow-sm hover:shadow-md hover:border-electric-purple/40 transition-all duration-surface-enter ease-surface-enter">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex items-center gap-gutter-md">
+                  <div class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-secondary-container text-light-primary shrink-0">
+                    <span class="material-symbols-outlined">speed</span>
+                  </div>
+                  <h3 class="font-headline text-title-lg text-light-on-surface">Clarity Score</h3>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant">
+                  Know immediately how clear and actionable your project requirements are before sending a quote.
+                </p>
+              </div>
+              <div class="p-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between">
+                <span class="font-label text-label-sm text-light-on-surface-variant">Readiness</span>
+                <span class="font-mono text-mono-sm text-light-primary tabular-nums">0–100 Index</span>
+              </div>
+            </article>
+
+            <!-- Feature 2: Risk Meter -->
+            <article class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg bg-light-surface-bright border border-light-outline-variant shadow-sm hover:shadow-md hover:border-electric-purple/40 transition-all duration-surface-enter ease-surface-enter">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex items-center gap-gutter-md">
+                  <div class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-error-container text-light-on-error-container shrink-0">
+                    <span class="material-symbols-outlined">shield</span>
+                  </div>
+                  <h3 class="font-headline text-title-lg text-light-on-surface">Risk Meter</h3>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant">
+                  Identify hidden scope-creep, timeline traps, and open-ended deliverables early.
+                </p>
+              </div>
+              <div class="p-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between">
+                <span class="font-label text-label-sm text-light-on-surface-variant">Risk Tier</span>
+                <span class="font-mono text-mono-sm text-light-error">LOW · MED · HIGH</span>
+              </div>
+            </article>
+
+            <!-- Feature 3: Vague Word Detector -->
+            <article class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg bg-light-surface-bright border border-light-outline-variant shadow-sm hover:shadow-md hover:border-electric-purple/40 transition-all duration-surface-enter ease-surface-enter">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex items-center gap-gutter-md">
+                  <div class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-warning-container text-on-warning-container shrink-0">
+                    <span class="material-symbols-outlined">find_in_page</span>
+                  </div>
+                  <h3 class="font-headline text-title-lg text-light-on-surface">Vague Word Detector</h3>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant">
+                  Automatically flags subjective phrases like "make it pop" or "fast turnaround" that trigger revisions.
+                </p>
+              </div>
+              <div class="p-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between">
+                <span class="font-label text-label-sm text-light-on-surface-variant">Auto-Flagged</span>
+                <span class="font-mono text-mono-sm text-light-error">"make it pop"</span>
+              </div>
+            </article>
+
+            <!-- Feature 4: Smart Questions -->
+            <article class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg bg-light-surface-bright border border-light-outline-variant shadow-sm hover:shadow-md hover:border-electric-purple/40 transition-all duration-surface-enter ease-surface-enter">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex items-center gap-gutter-md">
+                  <div class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-success-container text-on-success-container shrink-0">
+                    <span class="material-symbols-outlined">psychology_alt</span>
+                  </div>
+                  <h3 class="font-headline text-title-lg text-light-on-surface">Smart Questions</h3>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant">
+                  Generates polite, high-leverage discovery questions tailored to the exact gaps in your client's message.
+                </p>
+              </div>
+              <div class="p-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between">
+                <span class="font-label text-label-sm text-light-on-surface-variant">Follow-Up</span>
+                <span class="font-mono text-mono-sm text-success">1-Click Copy</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE LIVE BRIEF ANALYZER STUDIO -->
+      <section id="analyzer" class="bg-light-surface py-section border-b border-light-outline-variant/60">
+        <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="max-w-2xl flex flex-col gap-gutter-sm">
+              <div class="inline-flex items-center gap-2 self-start px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm">
+                <span class="material-symbols-outlined text-base">terminal</span>
+                <span>LIVE BRIEF ANALYZER STUDIO</span>
+              </div>
+              <h2 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface">
+                Test It With a Real Client Message
+              </h2>
+              <p class="font-body text-body-lg text-light-on-surface-variant">
+                Paste a messy client inquiry below or load a sample preset to inspect its Clarity Score, red-flag phrases, and generated brief.
+              </p>
+            </div>
+
+            <!-- Preset Sample Chips -->
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-on-surface-variant mr-1">Try preset:</span>
+              <button type="button" data-preset="website" class="preset-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-bright border border-light-outline-variant hover:border-electric-purple text-light-on-surface font-label text-label-sm transition-colors">
+                Vague Website Redesign
+              </button>
+              <button type="button" data-preset="app" class="preset-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-bright border border-light-outline-variant hover:border-electric-purple text-light-on-surface font-label text-label-sm transition-colors">
+                Scope-Creep Mobile App
+              </button>
+              <button type="button" data-preset="clear" class="preset-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-bright border border-light-outline-variant hover:border-electric-purple text-light-on-surface font-label text-label-sm transition-colors">
+                Well-Scoped SaaS Brief
+              </button>
+            </div>
+          </div>
+
+          <!-- Two-Column Studio Workspace -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+            <!-- Left Input Card (5 cols) -->
+            <div class="lg:col-span-5 rounded-xl bg-light-surface-bright border border-light-outline-variant shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <label for="client-message-input" class="font-headline text-title-lg text-light-on-surface">
+                  1. Raw Client Message
+                </label>
+                <button id="clear-input-btn" type="button" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-error transition-colors">
+                  Clear
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                <div>
+                  <label for="project-title-input" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Project Name</label>
+                  <input id="project-title-input" type="text" value="Marketing Website + AI Widget" class="w-full rounded-md border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-sm focus:border-electric-purple focus:ring-electric-purple">
+                </div>
+                <div>
+                  <label for="project-type-select" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Engagement Type</label>
+                  <select id="project-type-select" class="w-full rounded-md border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-sm focus:border-electric-purple focus:ring-electric-purple">
+                    <option value="Web Design & Development">Web Design &amp; Dev</option>
+                    <option value="Product / UI/UX Design">Product / UI/UX Design</option>
+                    <option value="Mobile / Web App MVP">Mobile / Web App MVP</option>
+                    <option value="Brand Identity & Copy">Brand Identity &amp; Copy</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <textarea id="client-message-input" rows="7" placeholder="Paste your client's email, WhatsApp, or Slack message here..." class="w-full rounded-lg border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md leading-relaxed focus:border-electric-purple focus:ring-electric-purple">Hey! We need a modern, clean website with some AI features and a fast turnaround. Can you make it really pop and feel super user-friendly? We're aiming to launch ASAP and let's keep the budget flexible for now depending on ideas.</textarea>
+                <div class="mt-1.5 flex items-center justify-between font-mono text-mono-sm text-light-on-surface-variant">
+                  <span id="char-count">242 chars</span>
+                  <span>Real-time ambiguity scanner</span>
+                </div>
+              </div>
+
+              <button id="run-scan-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-electric-purple text-on-electric-purple shadow-md hover:bg-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric-purple transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg">radar</span>
+                <span class="font-label text-label-lg">Run Diagnostic Scan</span>
+              </button>
+
+              <!-- Interactive Client Reply Simulator -->
+              <div class="pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-md text-light-on-surface inline-flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-base text-electric-purple">tune</span>
+                    <span>Simulate Client Clarification</span>
+                  </span>
+                  <span class="font-mono text-mono-sm text-light-primary">Boost Score</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant">
+                  Toggle answers you've confirmed with the client to see your brief lock in:
+                </p>
+                <div class="flex flex-col gap-2 pt-1">
+                  <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+                    <input type="checkbox" id="sim-deliverables" class="rounded border-light-outline text-electric-purple focus:ring-electric-purple">
+                    <span class="font-body text-body-sm text-light-on-surface">Confirmed exact deliverables (5 core screens + 2 revision rounds)</span>
+                  </label>
+                  <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+                    <input type="checkbox" id="sim-timeline" class="rounded border-light-outline text-electric-purple focus:ring-electric-purple">
+                    <span class="font-body text-body-sm text-light-on-surface">Confirmed fixed deadline (4-week sprint, milestone sign-offs)</span>
+                  </label>
+                  <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+                    <input type="checkbox" id="sim-budget" class="rounded border-light-outline text-electric-purple focus:ring-electric-purple">
+                    <span class="font-body text-body-sm text-light-on-surface">Confirmed budget cap ($4,800 fixed, 50% upfront deposit)</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Diagnostic & Output Console (7 cols) -->
+            <div class="lg:col-span-7 rounded-xl bg-deep-navy text-on-deep-navy border border-navy-border shadow-xl overflow-hidden flex flex-col">
+              <!-- Console Header -->
+              <div class="px-gutter-lg py-gutter-md bg-navy-elevated border-b border-navy-border flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span id="studio-report-id" class="font-mono text-mono-sm text-on-navy-elevated">REPORT #BR-1092 · LIVE</span>
+                </div>
+
+                <div class="flex items-center gap-gutter-sm">
+                  <div class="inline-flex rounded-md bg-deep-navy p-gutter-xs border border-navy-border" role="tablist">
+                    <button id="studio-tab-diag" type="button" role="tab" aria-selected="true" class="px-gutter-sm py-gutter-xs rounded-sm bg-electric-purple text-on-electric-purple font-label text-label-sm transition-colors">
+                      Diagnostic Report
+                    </button>
+                    <button id="studio-tab-brief" type="button" role="tab" aria-selected="false" class="px-gutter-sm py-gutter-xs rounded-sm text-on-navy-surface hover:text-on-navy-elevated font-label text-label-sm transition-colors">
+                      Final Brief (.MD)
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Studio Tab 1: Diagnostic Report -->
+              <div id="studio-panel-diag" class="p-gutter-lg flex flex-col gap-gutter-lg">
+                <!-- Score & Risk Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                  <div class="p-gutter-md rounded-lg bg-navy-surface border border-navy-border flex flex-col gap-gutter-sm">
+                    <div class="flex items-center justify-between">
+                      <span class="font-label text-label-md text-on-navy-surface">Clarity Score</span>
+                      <span id="studio-score-text" class="font-mono text-mono-md text-dark-error tabular-nums">28/100</span>
+                    </div>
+                    <div class="w-full h-2.5 rounded-full bg-deep-navy overflow-hidden">
+                      <div id="studio-score-bar" class="h-full rounded-full bg-dark-error transition-all duration-300" style="width: 28%"></div>
+                    </div>
+                    <p id="studio-score-caption" class="font-body text-body-sm text-on-navy-surface">High ambiguity — do not quote fixed price yet.</p>
+                  </div>
+
+                  <div class="p-gutter-md rounded-lg bg-navy-surface border border-navy-border flex flex-col justify-between gap-gutter-sm">
+                    <div class="flex items-center justify-between">
+                      <span class="font-label text-label-md text-on-navy-surface">Scope Risk Level</span>
+                      <span id="studio-risk-badge" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-dark-error-container text-dark-on-error-container">
+                        <span id="studio-risk-icon" class="material-symbols-outlined text-label-md">warning</span>
+                        <span id="studio-risk-label" class="font-mono text-mono-sm">HIGH</span>
+                      </span>
+                    </div>
+                    <p id="studio-risk-caption" class="font-body text-body-sm text-on-navy-surface">6 unquantified buzzwords &amp; 3 missing constraints.</p>
+                  </div>
+                </div>
+
+                <!-- Highlighted Transcript -->
+                <div class="p-gutter-md rounded-lg bg-navy-surface border border-navy-border flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-label-md text-on-navy-elevated">Ambiguity &amp; Vague Phrase Scan</span>
+                    <span id="studio-flag-count" class="font-mono text-mono-sm text-dark-error">6 FLAGS</span>
+                  </div>
+                  <div id="studio-highlighted-text" class="font-body text-body-sm text-on-navy-surface leading-relaxed">
+                    <!-- Populated dynamically -->
+                  </div>
+                </div>
+
+                <!-- Missing Info + Smart Questions -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                  <div class="p-gutter-md rounded-lg bg-navy-surface border border-navy-border flex flex-col gap-gutter-sm">
+                    <span class="font-label text-label-md text-on-navy-elevated">Missing Project Info</span>
+                    <ul id="studio-missing-list" class="flex flex-col gap-2 font-body text-body-sm text-on-navy-surface">
+                      <!-- Populated dynamically -->
+                    </ul>
+                  </div>
+
+                  <div class="p-gutter-md rounded-lg bg-navy-surface border border-navy-border flex flex-col justify-between gap-gutter-md">
+                    <div class="flex flex-col gap-gutter-sm">
+                      <div class="flex items-center justify-between">
+                        <span class="font-label text-label-md text-on-navy-elevated">Recommended Client Questions</span>
+                        <span class="material-symbols-outlined text-dark-primary text-body-md">auto_awesome</span>
+                      </div>
+                      <ol id="studio-questions-list" class="list-decimal list-inside flex flex-col gap-2 font-body text-body-sm text-on-navy-surface">
+                        <!-- Populated dynamically -->
+                      </ol>
+                    </div>
+                    <button id="studio-copy-questions-btn" type="button" class="w-full py-gutter-sm px-gutter-md rounded-md bg-navy-elevated border border-navy-border hover:border-electric-purple text-on-navy-elevated font-label text-label-sm inline-flex items-center justify-center gap-gutter-xs transition-colors">
+                      <span class="material-symbols-outlined text-base">content_copy</span>
+                      <span id="studio-copy-questions-text">Copy Email Reply With Questions</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Studio Tab 2: Generated Structured Brief -->
+              <div id="studio-panel-brief" hidden class="p-gutter-lg flex flex-col gap-gutter-md">
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <div>
+                    <h3 class="font-headline text-title-lg text-on-navy-elevated">Client-Ready Project Brief</h3>
+                    <p class="font-body text-body-sm text-on-navy-surface">Auto-structured scope document ready for sign-off.</p>
+                  </div>
+                  <div class="flex items-center gap-gutter-sm">
+                    <button id="save-brief-btn" type="button" class="inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded-md bg-navy-surface border border-navy-border hover:border-electric-purple text-on-navy-elevated font-label text-label-sm transition-colors">
+                      <span class="material-symbols-outlined text-base text-dark-primary">bookmark_add</span>
+                      <span>Save Brief</span>
+                    </button>
+                    <button id="copy-brief-md-btn" type="button" class="inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded-md bg-electric-purple hover:bg-light-primary text-on-electric-purple font-label text-label-sm transition-colors">
+                      <span class="material-symbols-outlined text-base">content_copy</span>
+                      <span id="copy-brief-md-label">Copy Brief</span>
+                    </button>
+                    <button id="download-brief-btn" type="button" class="inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded-md bg-navy-elevated border border-navy-border hover:border-electric-purple text-on-navy-elevated font-label text-label-sm transition-colors" title="Download Markdown">
+                      <span class="material-symbols-outlined text-base">download</span>
+                      <span>.MD</span>
+                    </button>
+                  </div>
+                </div>
+
+                <pre id="studio-brief-output" class="p-gutter-md rounded-lg bg-navy-surface border border-navy-border font-mono text-mono-md text-on-navy-surface whitespace-pre-wrap leading-relaxed overflow-x-auto"></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOW IT WORKS SECTION -->
+      <section id="how-it-works" class="bg-light-surface-bright py-section border-b border-light-outline-variant/60">
+        <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
+          <div class="max-w-2xl flex flex-col gap-gutter-sm">
+            <span class="font-mono text-mono-sm uppercase tracking-wider text-electric-purple">3-Step Workflow</span>
+            <h2 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface">
+              From Chaos to Sign-Off in Under 60 Seconds
+            </h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant">
+              Built for freelance designers, developers, agencies, and product consultants who are tired of unpaid revisions.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+            <!-- Step 1 -->
+            <div class="p-gutter-lg rounded-xl bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <span class="w-9 h-9 rounded-full bg-electric-purple text-on-electric-purple font-mono text-mono-md flex items-center justify-center font-semibold">01</span>
+                <span class="material-symbols-outlined text-light-primary">content_paste</span>
+              </div>
+              <h3 class="font-headline text-title-lg text-light-on-surface">Paste Any Client Message</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                Drop in raw email threads, Slack DMs, or voice-note transcripts—no formatting required.
+              </p>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="p-gutter-lg rounded-xl bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <span class="w-9 h-9 rounded-full bg-electric-purple text-on-electric-purple font-mono text-mono-md flex items-center justify-center font-semibold">02</span>
+                <span class="material-symbols-outlined text-light-primary">troubleshoot</span>
+              </div>
+              <h3 class="font-headline text-title-lg text-light-on-surface">Spot Traps &amp; Ask Smart Questions</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                Review flagged vague phrases, missing constraints, and send 1-click clarifying questions before estimating.
+              </p>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="p-gutter-lg rounded-xl bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <span class="w-9 h-9 rounded-full bg-electric-purple text-on-electric-purple font-mono text-mono-md flex items-center justify-center font-semibold">03</span>
+                <span class="material-symbols-outlined text-light-primary">verified</span>
+              </div>
+              <h3 class="font-headline text-title-lg text-light-on-surface">Lock Your Structured Brief</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                Export a clean, unambiguous scope document with deliverables, timeline, and out-of-scope boundaries.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT / BEFORE & AFTER COMPARISON SECTION -->
+      <section id="about" class="bg-light-surface py-section">
+        <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
+          <div class="max-w-2xl flex flex-col gap-gutter-sm">
+            <span class="font-mono text-mono-sm uppercase tracking-wider text-electric-purple">Why BriefReady</span>
+            <h2 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface">
+              Protect Your Margins &amp; Client Relationships
+            </h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant">
+              Most project disputes start in the very first message. BriefReady replaces guesswork with documented alignment.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+            <!-- Without BriefReady -->
+            <div class="p-gutter-lg rounded-xl bg-light-surface-bright border border-light-outline-variant flex flex-col gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-error-container text-light-on-error-container">
+                  <span class="material-symbols-outlined text-base">close</span>
+                </span>
+                <h3 class="font-headline text-title-lg text-light-on-surface">Without BriefReady</h3>
+              </div>
+              <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface-variant">
+                <li class="flex items-start gap-2.5">
+                  <span class="material-symbols-outlined text-light-error text-lg mt-0.5">remove_circle_outline</span>
+                  <span>Quoting fixed prices based on "modern website" or "quick MVP"</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="material-symbols-outlined text-light-error text-lg mt-0.5">remove_circle_outline</span>
+                  <span>Endless revision loops because "make it pop" meant something else</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="material-symbols-outlined text-light-error text-lg mt-0.5">remove_circle_outline</span>
+                  <span>Unpaid weekend crunch from unstated deadline expectations</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- With BriefReady -->
+            <div class="p-gutter-lg rounded-xl bg-deep-navy text-on-deep-navy border border-navy-border shadow-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-success-container text-on-success-container">
+                  <span class="material-symbols-outlined text-base">check</span>
+                </span>
+                <h3 class="font-headline text-title-lg text-on-navy-elevated">With BriefReady</h3>
+              </div>
+              <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-on-navy-surface">
+                <li class="flex items-start gap-2.5">
+                  <span class="material-symbols-outlined text-emerald-400 text-lg mt-0.5">check_circle</span>
+                  <span>Quantified Clarity Score (0–100) before you commit to a number</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="material-symbols-outlined text-emerald-400 text-lg mt-0.5">check_circle</span>
+                  <span>Polite, structured discovery questions sent in 10 seconds</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="material-symbols-outlined text-emerald-400 text-lg mt-0.5">check_circle</span>
+                  <span>Crystal-clear In-Scope &amp; Out-of-Scope brief signed off up front</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Bottom CTA Banner -->
+          <div class="rounded-xl bg-deep-navy border border-navy-border p-gutter-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs max-w-xl">
+              <h3 class="font-display text-headline-lg-mobile md:text-headline-lg text-on-navy-elevated">
+                Ready to turn your next vague inquiry into a clear brief?
+              </h3>
+              <p class="font-body text-body-md text-on-navy-surface">
+                Start analyzing client requests free—no setup or credit card needed.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <a href="#analyzer" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-electric-purple text-on-electric-purple shadow-md hover:bg-light-primary transition-colors">
+                <span class="material-symbols-outlined text-title-lg">auto_awesome</span>
+                <span class="font-label text-label-lg">Try Live Brief Analyzer</span>
+              </a>
+              <button data-open-auth="signup" type="button" class="inline-flex items-center justify-center px-gutter-lg py-gutter-md rounded-md bg-navy-surface text-on-navy-surface border border-navy-border hover:bg-navy-elevated font-label text-label-lg transition-colors">
+                Create Free Account
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-deep-navy text-on-navy-surface border-t border-navy-border">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <a href="#" class="inline-flex items-center gap-gutter-sm group">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-[8px] shadow-sm group-hover:scale-105 transition-transform duration-state-change overflow-hidden shrink-0">
+              <svg width="32" height="32" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="br-bg-grad-footer" x1="12" y1="108" x2="108" y2="12" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#0E1E4A"/>
+                    <stop offset="45%" stop-color="#1D4ED8"/>
+                    <stop offset="82%" stop-color="#4F46E5"/>
+                    <stop offset="100%" stop-color="#7C3AED"/>
+                  </linearGradient>
+                  <linearGradient id="br-rim-grad-footer" x1="10" y1="10" x2="110" y2="110" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#A5F3FC" stop-opacity="0.95"/>
+                    <stop offset="50%" stop-color="#60A5FA" stop-opacity="0.65"/>
+                    <stop offset="100%" stop-color="#C4B5FD" stop-opacity="0.9"/>
+                  </linearGradient>
+                  <linearGradient id="br-glass-fill-footer" x1="28" y1="30" x2="92" y2="90" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+                    <stop offset="100%" stop-color="#BAE6FD" stop-opacity="0.76"/>
+                  </linearGradient>
+                </defs>
+                <rect x="2" y="2" width="116" height="116" rx="26" fill="url(#br-bg-grad-footer)"/>
+                <rect x="8.5" y="8.5" width="103" height="103" rx="21" stroke="url(#br-rim-grad-footer)" stroke-width="2.4"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M28 34H46.5C54.6 34 59.5 38.1 59.5 44.8C59.5 49.4 56.9 52.7 52.8 54.1C57.8 55.4 61 59.2 61 64.6C61 72.1 55.5 76.5 46.8 76.5H28V34ZM36.2 40.8V51.3H45.4C49.3 51.3 51.4 49.4 51.4 46C51.4 42.6 49.3 40.8 45.4 40.8H36.2ZM36.2 57.7V69.7H46.1C50.4 69.7 52.8 67.7 52.8 63.7C52.8 59.7 50.3 57.7 46.1 57.7H36.2Z" fill="url(#br-glass-fill-footer)"/>
+                <path d="M62.5 34H78.2C87.4 34 93 39.2 93 47.4C93 53.7 89.4 58.3 83.4 60.1L93.5 76.5H83.8L74.8 61.2H65.8L61.2 54.5H77.6C82.1 54.5 84.8 51.9 84.8 47.6C84.8 43.3 82.1 40.8 77.6 40.8H66.8L62.5 34Z" fill="url(#br-glass-fill-footer)"/>
+                <rect x="64" y="44.2" width="7.2" height="7.2" rx="1" fill="url(#br-glass-fill-footer)"/>
+                <path d="M64 62.5H71.4V76.5H60.8C63.2 73.2 64 68.5 64 62.5Z" fill="url(#br-glass-fill-footer)"/>
+              </svg>
+            </span>
+            <span class="font-headline text-title-lg text-on-navy-elevated">BriefReady</span>
+          </a>
+          <p class="font-body text-body-sm text-on-navy-surface/75">From Vague Request to Clear Brief – Before Conflict Starts.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-lg font-label text-label-md">
+          <a href="#features" class="hover:text-on-navy-elevated transition-colors">Features</a>
+          <a href="#analyzer" class="hover:text-on-navy-elevated transition-colors">Live Analyzer</a>
+          <a href="#how-it-works" class="hover:text-on-navy-elevated transition-colors">How It Works</a>
+          <a href="#about" class="hover:text-on-navy-elevated transition-colors">Why BriefReady</a>
+        </div>
+
+        <p class="font-mono text-mono-sm text-on-navy-surface/60">© 2026 BriefReady Inc. All rights reserved.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- AUTH MODAL (LOGIN / SIGN UP) -->
+  <div id="auth-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-deep-navy/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="w-full max-w-md rounded-xl bg-navy-surface border border-navy-border text-on-navy-elevated shadow-2xl overflow-hidden">
+      <div class="px-gutter-lg py-gutter-md bg-navy-elevated border-b border-navy-border flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-electric-purple"></span>
+          <h2 id="auth-modal-title" class="font-headline text-title-lg">Welcome to BriefReady</h2>
+        </div>
+        <button id="close-auth-modal" type="button" aria-label="Close modal" class="w-8 h-8 rounded-md hover:bg-navy-surface inline-flex items-center justify-center text-on-navy-surface">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <div class="p-gutter-lg flex flex-col gap-gutter-md">
+        <!-- Auth Tabs -->
+        <div class="grid grid-cols-2 p-1 rounded-md bg-deep-navy border border-navy-border">
+          <button id="auth-tab-login" type="button" class="py-1.5 rounded-sm font-label text-label-md bg-electric-purple text-on-electric-purple transition-colors">Login</button>
+          <button id="auth-tab-signup" type="button" class="py-1.5 rounded-sm font-label text-label-md text-on-navy-surface hover:text-on-navy-elevated transition-colors">Get Started Free</button>
+        </div>
+
+        <form id="auth-form" class="flex flex-col gap-gutter-md">
+          <div id="auth-name-field" hidden>
+            <label for="auth-name-input" class="block font-label text-label-sm text-on-navy-surface mb-1">Full Name</label>
+            <input id="auth-name-input" type="text" placeholder="Alex Rivera" class="w-full rounded-md bg-deep-navy border-navy-border text-on-navy-elevated font-body text-body-md focus:border-electric-purple focus:ring-electric-purple">
+          </div>
+
+          <div>
+            <label for="auth-email-input" class="block font-label text-label-sm text-on-navy-surface mb-1">Work Email</label>
+            <input id="auth-email-input" type="email" required placeholder="alex@studio.design" class="w-full rounded-md bg-deep-navy border-navy-border text-on-navy-elevated font-body text-body-md focus:border-electric-purple focus:ring-electric-purple">
+          </div>
+
+          <div>
+            <label for="auth-password-input" class="block font-label text-label-sm text-on-navy-surface mb-1">Password</label>
+            <input id="auth-password-input" type="password" required minlength="6" placeholder="••••••••" class="w-full rounded-md bg-deep-navy border-navy-border text-on-navy-elevated font-body text-body-md focus:border-electric-purple focus:ring-electric-purple">
+          </div>
+
+          <button id="auth-submit-btn" type="submit" class="w-full py-gutter-sm px-gutter-lg rounded-md bg-electric-purple hover:bg-light-primary text-on-electric-purple font-label text-label-lg shadow-md transition-colors">
+            Sign In to Workspace
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAVED BRIEFS MODAL -->
+  <div id="saved-briefs-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-deep-navy/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="saved-modal-title">
+    <div class="w-full max-w-2xl rounded-xl bg-navy-surface border border-navy-border text-on-navy-elevated shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+      <div class="px-gutter-lg py-gutter-md bg-navy-elevated border-b border-navy-border flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-dark-primary">folder_open</span>
+          <h2 id="saved-modal-title" class="font-headline text-title-lg">Saved Workspace Briefs</h2>
+        </div>
+        <button id="close-saved-modal" type="button" aria-label="Close saved briefs" class="w-8 h-8 rounded-md hover:bg-navy-surface inline-flex items-center justify-center text-on-navy-surface">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <div id="saved-briefs-list" class="p-gutter-lg overflow-y-auto flex flex-col gap-gutter-md">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-banner" hidden class="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 px-gutter-lg py-gutter-sm rounded-lg bg-navy-elevated border border-electric-purple/60 text-on-navy-elevated shadow-2xl transition-all duration-200">
+    <span class="material-symbols-outlined text-emerald-400 text-lg">check_circle</span>
+    <span id="toast-message" class="font-label text-label-md">Copied to clipboard</span>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // --- Toast Notification Helper ---
+      let toastTimeout;
+      function showToast(message) {
+        const toast = document.getElementById('toast-banner');
+        const msgEl = document.getElementById('toast-message');
+        msgEl.textContent = message;
+        toast.hidden = false;
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toast.hidden = true;
+        }, 2800);
+      }
+
+      // --- Safe Clipboard Copy Helper ---
+      function copyTextSafe(text, successMsg) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch (err) {
+          showToast('Unable to copy text');
+        }
+        document.body.removeChild(textarea);
+      }
+
+      // --- Mobile Navigation Toggle ---
+      const mobileToggle = document.getElementById('mobile-menu-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileIcon = document.getElementById('mobile-menu-icon');
+
+      mobileToggle.addEventListener('click', () => {
+        const isHidden = mobileMenu.hidden;
+        mobileMenu.hidden = !isHidden;
+        mobileToggle.setAttribute('aria-expanded', String(isHidden));
+        mobileIcon.textContent = isHidden ? 'close' : 'menu';
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.hidden = true;
+          mobileToggle.setAttribute('aria-expanded', 'false');
+          mobileIcon.textContent = 'menu';
+        });
+      });
+
+      // --- Hero Interactive Dashboard Tabs ---
+      const tabDiag = document.getElementById('tab-diagnostic');
+      const tabBrief = document.getElementById('tab-brief');
+      const panelDiag = document.getElementById('panel-diagnostic');
+      const panelBrief = document.getElementById('panel-brief');
+
+      function switchHeroTab(mode) {
+        const isDiag = mode === 'diag';
+        tabDiag.setAttribute('aria-selected', String(isDiag));
+        tabBrief.setAttribute('aria-selected', String(!isDiag));
+        panelDiag.hidden = !isDiag;
+        panelBrief.hidden = isDiag;
+
+        if (isDiag) {
+          tabDiag.className = 'px-gutter-sm py-gutter-xs rounded-sm bg-electric-purple text-on-electric-purple font-label text-label-sm transition-colors duration-state-change';
+          tabBrief.className = 'px-gutter-sm py-gutter-xs rounded-sm text-on-navy-surface hover:text-on-navy-elevated font-label text-label-sm transition-colors duration-state-change';
+        } else {
+          tabBrief.className = 'px-gutter-sm py-gutter-xs rounded-sm bg-electric-purple text-on-electric-purple font-label text-label-sm transition-colors duration-state-change';
+          tabDiag.className = 'px-gutter-sm py-gutter-xs rounded-sm text-on-navy-surface hover:text-on-navy-elevated font-label text-label-sm transition-colors duration-state-change';
+        }
+      }
+
+      tabDiag.addEventListener('click', () => switchHeroTab('diag'));
+      tabBrief.addEventListener('click', () => switchHeroTab('brief'));
+
+      // Hero Copy Client Questions Button
+      const copyHeroBtn = document.getElementById('copy-questions-btn');
+      const copyHeroLabel = document.getElementById('copy-questions-label');
+      copyHeroBtn.addEventListener('click', () => {
+        const sampleQuestions = "Hi! Before we lock in the estimate, could you clarify:\n1. Which 3 AI workflows are must-haves for v1?\n2. Is your launch deadline fixed or flexible?\n3. What approved budget range are we targeting?";
+        copyTextSafe(sampleQuestions, 'Client discovery questions copied!');
+        copyHeroLabel.textContent = 'Copied to Clipboard!';
+        setTimeout(() => {
+          copyHeroLabel.textContent = 'Copy Client Questions';
+        }, 2000);
+      });
+
+      // --- LIVE BRIEF ANALYZER ENGINE ---
+      const PRESETS = {
+        website: {
+          title: 'Marketing Website + AI Widget',
+          type: 'Web Design & Development',
+          text: "Hey! We need a modern, clean website with some AI features and a fast turnaround. Can you make it really pop and feel super user-friendly? We're aiming to launch ASAP and let's keep the budget flexible for now depending on ideas."
+        },
+        app: {
+          title: 'On-Demand Delivery Mobile App',
+          type: 'Mobile / Web App MVP',
+          text: "Looking for a rockstar developer to build a simple Uber-like app for local pet sitters. Needs real-time GPS, payments, chat, and admin panel. Should be quick and cheap for v1—we can figure out exact screens later once you start coding."
+        },
+        clear: {
+          title: 'B2B Analytics Dashboard Redesign',
+          type: 'Product / UI/UX Design',
+          text: "We need a UI/UX redesign of 6 core dashboard screens in Figma for our B2B SaaS platform. Deliverables include an interactive prototype, component library, and 2 revision rounds. Target launch is November 15 (4 weeks). Approved budget is $5,500 fixed."
+        }
+      };
+
+      const VAGUE_PATTERNS = [
+        'modern, clean',
+        'modern',
+        'clean',
+        'some ai features',
+        'fast turnaround',
+        'make it really pop',
+        'make it pop',
+        'super user-friendly',
+        'user-friendly',
+        'asap',
+        'budget flexible',
+        'flexible',
+        'rockstar',
+        'simple',
+        'uber-like',
+        'quick',
+        'cheap',
+        'figure out exact screens later',
+        'later',
+        'etc'
+      ];
+
+      const titleInput = document.getElementById('project-title-input');
+      const typeSelect = document.getElementById('project-type-select');
+      const messageInput = document.getElementById('client-message-input');
+      const charCount = document.getElementById('char-count');
+      const runScanBtn = document.getElementById('run-scan-btn');
+      const clearInputBtn = document.getElementById('clear-input-btn');
+
+      const simDeliverables = document.getElementById('sim-deliverables');
+      const simTimeline = document.getElementById('sim-timeline');
+      const simBudget = document.getElementById('sim-budget');
+
+      const studioTabDiag = document.getElementById('studio-tab-diag');
+      const studioTabBrief = document.getElementById('studio-tab-brief');
+      const studioPanelDiag = document.getElementById('studio-panel-diag');
+      const studioPanelBrief = document.getElementById('studio-panel-brief');
+
+      function switchStudioTab(mode) {
+        const isDiag = mode === 'diag';
+        studioTabDiag.setAttribute('aria-selected', String(isDiag));
+        studioTabBrief.setAttribute('aria-selected', String(!isDiag));
+        studioPanelDiag.hidden = !isDiag;
+        studioPanelBrief.hidden = isDiag;
+
+        if (isDiag) {
+          studioTabDiag.className = 'px-gutter-sm py-gutter-xs rounded-sm bg-electric-purple text-on-electric-purple font-label text-label-sm transition-colors';
+          studioTabBrief.className = 'px-gutter-sm py-gutter-xs rounded-sm text-on-navy-surface hover:text-on-navy-elevated font-label text-label-sm transition-colors';
+        } else {
+          studioTabBrief.className = 'px-gutter-sm py-gutter-xs rounded-sm bg-electric-purple text-on-electric-purple font-label text-label-sm transition-colors';
+          studioTabDiag.className = 'px-gutter-sm py-gutter-xs rounded-sm text-on-navy-surface hover:text-on-navy-elevated font-label text-label-sm transition-colors';
+        }
+      }
+
+      studioTabDiag.addEventListener('click', () => switchStudioTab('diag'));
+      studioTabBrief.addEventListener('click', () => switchStudioTab('brief'));
+
+      function escapeHtml(str) {
+        return str
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function analyzeBrief() {
+        const rawText = messageInput.value.trim();
+        charCount.textContent = `${rawText.length} chars`;
+        const lower = rawText.toLowerCase();
+
+        // Detect vague words
+        const foundFlags = [];
+        VAGUE_PATTERNS.forEach(phrase => {
+          if (lower.includes(phrase) && !foundFlags.some(f => f.includes(phrase) || phrase.includes(f))) {
+            foundFlags.push(phrase);
+          }
+        });
+
+        // Check concrete constraints
+        const hasDeliverables = simDeliverables.checked || /(\d+\s*(page|screen|feature|round|deliverable)|figma|prototype|component)/i.test(rawText);
+        const hasTimeline = simTimeline.checked || /(\d+\s*(week|day|month)|november|october|december|january|deadline|sprint)/i.test(rawText);
+        const hasBudget = simBudget.checked || /(\$\s?\d+|\d+k\b|fixed\s*budget|budget\s*is)/i.test(rawText);
+
+        // Compute Clarity Score (0-100)
+        let score = 40;
+        if (rawText.length > 80) score += 8;
+        if (hasDeliverables) score += 18;
+        if (hasTimeline) score += 17;
+        if (hasBudget) score += 17;
+        score -= foundFlags.length * 6;
+        score = Math.max(12, Math.min(98, score));
+
+        // Update Score UI
+        const scoreText = document.getElementById('studio-score-text');
+        const scoreBar = document.getElementById('studio-score-bar');
+        const scoreCaption = document.getElementById('studio-score-caption');
+        const riskBadge = document.getElementById('studio-risk-badge');
+        const riskIcon = document.getElementById('studio-risk-icon');
+        const riskLabel = document.getElementById('studio-risk-label');
+        const riskCaption = document.getElementById('studio-risk-caption');
+
+        scoreText.textContent = `${score}/100`;
+        scoreBar.style.width = `${score}%`;
+
+        if (score >= 75) {
+          scoreText.className = 'font-mono text-mono-md text-emerald-400 tabular-nums';
+          scoreBar.className = 'h-full rounded-full bg-emerald-400 transition-all duration-300';
+          scoreCaption.textContent = 'High clarity — safe to issue fixed-scope proposal.';
+          riskBadge.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container';
+          riskIcon.textContent = 'verified';
+          riskLabel.textContent = 'LOW';
+          riskCaption.textContent = 'Core deliverables, timeline & budget are well defined.';
+        } else if (score >= 48) {
+          scoreText.className = 'font-mono text-mono-md text-amber-400 tabular-nums';
+          scoreBar.className = 'h-full rounded-full bg-amber-400 transition-all duration-300';
+          scoreCaption.textContent = 'Moderate ambiguity — confirm 1–2 missing details first.';
+          riskBadge.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container';
+          riskIcon.textContent = 'info';
+          riskLabel.textContent = 'MEDIUM';
+          riskCaption.textContent = 'Partial constraints found, but revision limits need locking.';
+        } else {
+          scoreText.className = 'font-mono text-mono-md text-dark-error tabular-nums';
+          scoreBar.className = 'h-full rounded-full bg-dark-error transition-all duration-300';
+          scoreCaption.textContent = 'High ambiguity — do not quote fixed price yet.';
+          riskBadge.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-dark-error-container text-dark-on-error-container';
+          riskIcon.textContent = 'warning';
+          riskLabel.textContent = 'HIGH';
+          riskCaption.textContent = `${foundFlags.length} unquantified phrases & missing project constraints.`;
+        }
+
+        // Highlight Vague Phrases in Transcript
+        const flagCountEl = document.getElementById('studio-flag-count');
+        const highlightedEl = document.getElementById('studio-highlighted-text');
+        flagCountEl.textContent = `${foundFlags.length} FLAG${foundFlags.length === 1 ? '' : 'S'}`;
+        flagCountEl.className = foundFlags.length > 0 ? 'font-mono text-mono-sm text-dark-error' : 'font-mono text-mono-sm text-emerald-400';
+
+        let safeHtml = escapeHtml(rawText || 'Enter a client message to begin scanning.');
+        foundFlags.forEach(phrase => {
+          const escapedPhrase = escapeHtml(phrase);
+          const regex = new RegExp(`(${escapedPhrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+          safeHtml = safeHtml.replace(regex, '<mark class="px-1 rounded-sm bg-dark-error-container text-dark-on-error-container font-medium">$1</mark>');
+        });
+        highlightedEl.innerHTML = `"${safeHtml}"`;
+
+        // Missing Project Info List
+        const missingList = document.getElementById('studio-missing-list');
+        const missingItems = [];
+        if (!hasDeliverables) missingItems.push('Exact page/screen count & revision cap');
+        if (!hasTimeline) missingItems.push('Target launch date & milestone schedule');
+        if (!hasBudget) missingItems.push('Approved budget ceiling & payment terms');
+        if (foundFlags.length > 0) missingItems.push(`Objective definition for "${foundFlags[0]}"`);
+
+        if (missingItems.length === 0) {
+          missingList.innerHTML = `
+            <li class="flex items-center gap-2 text-emerald-400">
+              <span class="material-symbols-outlined text-base">check_circle</span>
+              <span>All core scope pillars accounted for!</span>
+            </li>`;
+        } else {
+          missingList.innerHTML = missingItems.map(item => `
+            <li class="flex items-start gap-2">
+              <span class="material-symbols-outlined text-dark-error text-base mt-0.5 shrink-0">cancel</span>
+              <span>${item}</span>
+            </li>`).join('');
+        }
+
+        // Smart Questions List
+        const questionsList = document.getElementById('studio-questions-list');
+        const questions = [];
+        if (!hasDeliverables) {
+          questions.push('Which exact pages or core user flows are must-haves for v1?');
+        }
+        if (!hasTimeline) {
+          questions.push('Is your target launch date tied to a hard event, or flexible?');
+        }
+        if (!hasBudget) {
+          questions.push('What approved budget range should we tailor the scope around?');
+        }
+        if (foundFlags.length > 0) {
+          questions.push(`Could you share 2 reference links illustrating what "${foundFlags[0]}" looks like to you?`);
+        }
+        if (questions.length === 0) {
+          questions.push('Are all stakeholders aligned on the 2-round revision cap?');
+          questions.push('Who will provide final copy and brand assets before kickoff?');
+        }
+
+        questionsList.innerHTML = questions.slice(0, 3).map(q => `<li>${q}</li>`).join('');
+
+        // Generate Markdown Brief
+        const projectTitle = titleInput.value.trim() || 'Untitled Client Project';
+        const projectType = typeSelect.value;
+        const briefMarkdown = `# PROJECT BRIEF: ${projectTitle.toUpperCase()}
+Category: ${projectType}
+Clarity Score: ${score}/100 (${score >= 75 ? 'READY FOR SIGN-OFF' : 'PENDING CLARIFICATION'})
+
+## 1. EXECUTIVE OBJECTIVE
+Deliver a production-ready ${projectType.toLowerCase()} solution aligned with client business goals and measurable user outcomes.
+
+## 2. CONFIRMED IN-SCOPE DELIVERABLES
+- ${hasDeliverables ? '5 core responsive screens/pages + interactive component states' : '[TBD — Confirm exact screen/page count before kickoff]'}
+- ${hasDeliverables ? '2 structured rounds of consolidated stakeholder revisions' : '[TBD — Confirm revision round limit]'}
+- Full handoff documentation and staging deployment
+
+## 3. TIMELINE & MILESTONES
+- ${hasTimeline ? '4-week sprint with weekly Friday milestone sign-offs' : '[TBD — Confirm target launch date & feedback turnaround SLA]'}
+
+## 4. COMMERCIAL TERMS & BUDGET
+- ${hasBudget ? '$4,800 fixed project fee (50% kickoff deposit, 50% upon final approval)' : '[TBD — Confirm approved budget range & payment schedule]'}
+
+## 5. EXPLICITLY OUT OF SCOPE
+- Net-new features requested after v1 scope freeze (billed via separate change order)
+- Third-party API licensing fees, copywriting, or post-launch retainer support`;
+
+        document.getElementById('studio-brief-output').textContent = briefMarkdown;
+
+        // Wire Copy Questions Button
+        document.getElementById('studio-copy-questions-btn').onclick = () => {
+          const emailDraft = `Hi there,\n\nThanks for sharing the details on ${projectTitle}! To make sure I give you an accurate quote and timeline without surprises, could you clarify:\n\n${questions.slice(0, 3).map((q, i) => `${i + 1}. ${q}`).join('\n')}\n\nOnce confirmed, I'll send over the finalized brief and schedule!`;
+          copyTextSafe(emailDraft, 'Client reply template copied to clipboard!');
+        };
+
+        // Wire Copy Brief Markdown Button
+        document.getElementById('copy-brief-md-btn').onclick = () => {
+          copyTextSafe(briefMarkdown, 'Structured Markdown brief copied!');
+        };
+
+        // Wire Download .MD Button
+        document.getElementById('download-brief-btn').onclick = () => {
+          const blob = new Blob([briefMarkdown], { type: 'text/markdown;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `${projectTitle.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-brief.md`;
+          a.click();
+          URL.revokeObjectURL(url);
+          showToast('Downloaded .MD project brief');
+        };
+      }
+
+      // Preset buttons
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-preset');
+          const preset = PRESETS[key];
+          if (!preset) return;
+          titleInput.value = preset.title;
+          typeSelect.value = preset.type;
+          messageInput.value = preset.text;
+          simDeliverables.checked = key === 'clear';
+          simTimeline.checked = key === 'clear';
+          simBudget.checked = key === 'clear';
+          analyzeBrief();
+          showToast(`Loaded "${preset.title}"`);
+        });
+      });
+
+      runScanBtn.addEventListener('click', () => {
+        analyzeBrief();
+        showToast('Diagnostic scan updated');
+      });
+
+      clearInputBtn.addEventListener('click', () => {
+        messageInput.value = '';
+        simDeliverables.checked = false;
+        simTimeline.checked = false;
+        simBudget.checked = false;
+        analyzeBrief();
+      });
+
+      [messageInput, titleInput, typeSelect, simDeliverables, simTimeline, simBudget].forEach(el => {
+        el.addEventListener('input', analyzeBrief);
+        el.addEventListener('change', analyzeBrief);
+      });
+
+      // Run initial scan on load
+      analyzeBrief();
+
+      // --- AUTH & WORKSPACE STATE (localStorage) ---
+      const authModal = document.getElementById('auth-modal');
+      const authTabLogin = document.getElementById('auth-tab-login');
+      const authTabSignup = document.getElementById('auth-tab-signup');
+      const authNameField = document.getElementById('auth-name-field');
+      const authSubmitBtn = document.getElementById('auth-submit-btn');
+      const authForm = document.getElementById('auth-form');
+
+      let authMode = 'login';
+
+      function setAuthMode(mode) {
+        authMode = mode;
+        const isSignup = mode === 'signup';
+        authNameField.hidden = !isSignup;
+        authSubmitBtn.textContent = isSignup ? 'Create Free Workspace' : 'Sign In to Workspace';
+
+        if (isSignup) {
+          authTabSignup.className = 'py-1.5 rounded-sm font-label text-label-md bg-electric-purple text-on-electric-purple transition-colors';
+          authTabLogin.className = 'py-1.5 rounded-sm font-label text-label-md text-on-navy-surface hover:text-on-navy-elevated transition-colors';
+        } else {
+          authTabLogin.className = 'py-1.5 rounded-sm font-label text-label-md bg-electric-purple text-on-electric-purple transition-colors';
+          authTabSignup.className = 'py-1.5 rounded-sm font-label text-label-md text-on-navy-surface hover:text-on-navy-elevated transition-colors';
+        }
+      }
+
+      document.querySelectorAll('[data-open-auth]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setAuthMode(btn.getAttribute('data-open-auth'));
+          authModal.hidden = false;
+        });
+      });
+
+      document.getElementById('close-auth-modal').addEventListener('click', () => {
+        authModal.hidden = true;
+      });
+
+      authTabLogin.addEventListener('click', () => setAuthMode('login'));
+      authTabSignup.addEventListener('click', () => setAuthMode('signup'));
+
+      function getSavedBriefs() {
+        try {
+          return JSON.parse(localStorage.getItem('briefready_saved_briefs') || '[]');
+        } catch {
+          return [];
+        }
+      }
+
+      function updateAuthUI() {
+        const userJson = localStorage.getItem('briefready_user');
+        const loggedOutDesktop = document.getElementById('header-auth-logged-out');
+        const loggedInDesktop = document.getElementById('header-auth-logged-in');
+        const loggedOutMobile = document.getElementById('mobile-auth-logged-out');
+        const loggedInMobile = document.getElementById('mobile-auth-logged-in');
+
+        const saved = getSavedBriefs();
+        document.getElementById('saved-briefs-count').textContent = saved.length;
+
+        if (userJson) {
+          const user = JSON.parse(userJson);
+          loggedOutDesktop.hidden = true;
+          loggedInDesktop.hidden = false;
+          loggedInDesktop.classList.remove('hidden');
+          loggedOutMobile.hidden = true;
+          loggedInMobile.hidden = false;
+
+          const initials = user.name
+            .split(' ')
+            .map(part => part[0])
+            .join('')
+            .toUpperCase()
+            .slice(0, 2);
+          document.getElementById('user-avatar-initials').textContent = initials || 'BR';
+          document.getElementById('user-display-name').textContent = user.name;
+        } else {
+          loggedOutDesktop.hidden = false;
+          loggedInDesktop.hidden = true;
+          loggedInDesktop.classList.add('hidden');
+          loggedOutMobile.hidden = false;
+          loggedInMobile.hidden = true;
+        }
+      }
+
+      authForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const email = document.getElementById('auth-email-input').value.trim();
+        const rawName = document.getElementById('auth-name-input').value.trim();
+        const name = rawName || email.split('@')[0].replace(/[._]/g, ' ');
+        localStorage.setItem('briefready_user', JSON.stringify({ name, email }));
+        authModal.hidden = true;
+        updateAuthUI();
+        showToast(`Signed in as ${name}`);
+      });
+
+      function handleLogout() {
+        localStorage.removeItem('briefready_user');
+        updateAuthUI();
+        showToast('Signed out of workspace');
+      }
+
+      document.getElementById('logout-btn').addEventListener('click', handleLogout);
+      document.getElementById('mobile-logout-btn').addEventListener('click', handleLogout);
+
+      // Save Brief to LocalStorage
+      document.getElementById('save-brief-btn').addEventListener('click', () => {
+        const briefs = getSavedBriefs();
+        const newBrief = {
+          id: Date.now(),
+          title: titleInput.value.trim() || 'Untitled Brief',
+          type: typeSelect.value,
+          score: document.getElementById('studio-score-text').textContent,
+          content: document.getElementById('studio-brief-output').textContent,
+          savedAt: new Date().toLocaleDateString()
+        };
+        briefs.unshift(newBrief);
+        localStorage.setItem('briefready_saved_briefs', JSON.stringify(briefs));
+        updateAuthUI();
+        showToast('Brief saved to workspace!');
+      });
+
+      // Saved Briefs Modal
+      const savedModal = document.getElementById('saved-briefs-modal');
+      function openSavedModal() {
+        const listEl = document.getElementById('saved-briefs-list');
+        const briefs = getSavedBriefs();
+        if (briefs.length === 0) {
+          listEl.innerHTML = `<p class="font-body text-body-md text-on-navy-surface text-center py-8">No saved briefs yet. Generate a brief in the Live Analyzer and click "Save Brief".</p>`;
+        } else {
+          listEl.innerHTML = briefs.map(b => `
+            <div class="p-gutter-md rounded-lg bg-deep-navy border border-navy-border flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="font-headline text-title-lg text-on-navy-elevated">${escapeHtml(b.title)}</h3>
+                  <span class="font-mono text-mono-sm text-on-navy-surface/70">${escapeHtml(b.type)} · Clarity ${escapeHtml(b.score)} · ${escapeHtml(b.savedAt)}</span>
+                </div>
+                <button type="button" data-copy-saved="${b.id}" class="px-3 py-1.5 rounded-md bg-electric-purple text-on-electric-purple font-label text-label-sm">Copy .MD</button>
+              </div>
+            </div>
+          `).join('');
+
+          listEl.querySelectorAll('[data-copy-saved]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const id = Number(btn.getAttribute('data-copy-saved'));
+              const match = briefs.find(item => item.id === id);
+              if (match) copyTextSafe(match.content, 'Saved brief copied!');
+            });
+          });
+        }
+        savedModal.hidden = false;
+      }
+
+      document.getElementById('open-saved-briefs-btn').addEventListener('click', openSavedModal);
+      document.getElementById('mobile-saved-briefs-btn').addEventListener('click', () => {
+        mobileMenu.hidden = true;
+        openSavedModal();
+      });
+      document.getElementById('close-saved-modal').addEventListener('click', () => {
+        savedModal.hidden = true;
+      });
+
+      // Initialize Auth UI on load
+      updateAuthUI();
+    });
+  </script>
+</body>
+</html>
